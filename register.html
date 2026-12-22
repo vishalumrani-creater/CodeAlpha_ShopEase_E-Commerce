@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - ShopEase</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Create Account</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <input type="text"
+        name="name"
+        placeholder="Enter Name"
+        required>
+
+        <input type="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+        <input type="password"
+        name="password"
+        placeholder="Enter Password (8 characters minimum)"
+        minlength="8"
+        required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already have an account?</p>
+
+    <a href="{{ url_for('login') }}">Login Here</a>
+</div>
+
+</body>
+</html>

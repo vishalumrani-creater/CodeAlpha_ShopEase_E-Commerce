@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Order Successful</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .success {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #198754;
+        }
+
+        .check {
+            font-size: 55px;
+            color: #198754;
+        }
+
+        .details {
+            background: #f5f5f5;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .details p {
+            padding: 5px;
+        }
+
+        .total {
+            color: #198754;
+            font-size: 25px;
+        }
+
+        .product {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+        }
+
+        a {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 13px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success">
+
+    <div class="check">✓</div>
+
+    <h1>Order Placed Successfully!</h1>
+
+    <h2>Thank you for shopping with ShopEase.</h2>
+
+    <div class="details">
+
+        <h2>Order Details</h2>
+
+        <p>
+            <strong>Order ID:</strong>
+            {{ order["id"] }}
+        </p>
+
+        <p>
+            <strong>Customer Name:</strong>
+            {{ order["name"] }}
+        </p>
+
+        <p>
+            <strong>Mobile Number:</strong>
+            {{ order["mobile"] }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ order["email"] }}
+        </p>
+
+        <p>
+            <strong>Delivery Address:</strong>
+            {{ order["address"] }}
+        </p>
+
+        <p>
+            <strong>Order Date:</strong>
+            {{ order["date"] }}
+        </p>
+
+        <hr>
+
+        <h2>Ordered Products</h2>
+
+        {% for item in order["items"] %}
+
+        <div class="product">
+
+            <p>
+                <strong>{{ item["name"] }}</strong>
+            </p>
+
+            <p>
+                Price: ₹{{ item["price"] }}
+            </p>
+
+            <p>
+                Quantity: {{ item["quantity"] }}
+            </p>
+
+            <p>
+                Subtotal: ₹{{ item["subtotal"] }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+        <h2 class="total">
+            Total Amount: ₹{{ order["total"] }}
+        </h2>
+
+    </div>
+
+    <h3>Your demo order has been recorded!</h3>
+
+    <p>No online payment has been collected.</p>
+
+    <a href="{{ url_for('home') }}">
+        Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

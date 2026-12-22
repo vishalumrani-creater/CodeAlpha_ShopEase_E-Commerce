@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cart {
+            background: white;
+            padding: 25px;
+            max-width: 950px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: black;
+            color: white;
+        }
+
+        button, .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .quantity button {
+            background: #078bdb;
+            font-size: 18px;
+        }
+
+        .remove, .clear {
+            background: #dc3545;
+        }
+
+        .checkout {
+            background: #198754;
+        }
+
+        .continue {
+            background: black;
+        }
+
+        .total {
+            color: #198754;
+            font-size: 25px;
+        }
+
+        form {
+            display: inline-block;
+        }
+
+        @media(max-width: 600px) {
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="cart">
+
+    <h1>My Shopping Cart</h1>
+
+    {% if cart_items %}
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+
+            <td>₹{{ item.price }}</td>
+
+            <td>
+                <div class="quantity">
+
+                    <form action="{{ url_for('update_quantity', product_id=item.id, action='decrease') }}" method="POST">
+                        <button type="submit">−</button>
+                    </form>
+
+                    {{ item.quantity }}
+
+                    <form action="{{ url_for('update_quantity', product_id=item.id, action='increase') }}" method="POST">
+                        <button type="submit">+</button>
+                    </form>
+
+                </div>
+            </td>
+
+            <td>₹{{ item.subtotal }}</td>
+
+            <td>
+                <form action="{{ url_for('remove_from_cart', product_id=item.id) }}" method="POST">
+                    <button class="remove" type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h2 class="total">Total: ₹{{ total }}</h2>
+
+    <form action="{{ url_for('clear_cart') }}" method="POST">
+        <button class="clear" type="submit">Clear Cart</button>
+    </form>
+
+    <br><br>
+
+    <a class="btn checkout" href="{{ url_for('checkout') }}">
+        Proceed to Checkout
+    </a>
+
+    {% else %}
+
+    <h2>Your Cart is Empty!</h2>
+
+    {% endif %}
+
+    <br><br>
+
+    <a class="btn continue" href="{{ url_for('home') }}">
+        Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

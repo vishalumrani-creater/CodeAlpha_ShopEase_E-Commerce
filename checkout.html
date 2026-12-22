@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .checkout {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #198754;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .summary {
+            background: #f1f1f1;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout">
+
+    <h1>Checkout</h1>
+
+    <h2>Customer Details</h2>
+
+    <form action="{{ url_for('place_order') }}" method="POST">
+
+        <label>Customer Name</label>
+        <input type="text" name="name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Delivery Address</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <div class="summary">
+
+            <h2>Order Summary</h2>
+
+            {% for item in cart_items %}
+                <p>
+                    {{ item.name }} × {{ item.quantity }}
+                    = ₹{{ item.subtotal }}
+                </p>
+            {% endfor %}
+
+            <h2>Total: ₹{{ total }}</h2>
+
+        </div>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+    <br><br>
+
+    <a href="{{ url_for('view_cart') }}">Back to Cart</a>
+
+    <p>No online payment is collected. This is a demo checkout.</p>
+
+</div>
+
+</body>
+</html>
